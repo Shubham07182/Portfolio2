@@ -730,6 +730,55 @@
       color: #b45f3a;
     }
 
+    /* ---- resume ---- */
+    .resume-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #fffcf8;
+      border: 1px solid #e6ddd2;
+      border-radius: 16px;
+      padding: 24px 28px;
+    }
+    .resume-box .resume-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .resume-box .resume-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #f0e8df;
+      color: #b45f3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      border: 1px solid #e6ddd2;
+    }
+    .resume-box .resume-name {
+      font-family: 'Newsreader', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .resume-box .resume-sub {
+      font-size: 0.85rem;
+      color: #8a7e72;
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 2px;
+    }
+    .resume-box .resume-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     /* ---- contact / footer ---- */
     footer {
       padding: 60px 0 30px;
@@ -999,6 +1048,10 @@
       .sd-card {
         padding: 18px 16px 20px;
       }
+      .resume-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
 
     /* ---- reveal on scroll ---- */
@@ -1036,6 +1089,7 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#education">Education</a>
+        <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -1079,6 +1133,8 @@
           <button type="button" class="chip" data-q="What's his GPA and education?">GPA &amp; education</button>
           <button type="button" class="chip" data-q="Does he have Android experience?">Android work</button>
           <button type="button" class="chip" data-q="What hackathons has he won?">Hackathons</button>
+          <button type="button" class="chip" data-q="Tell me about PathZen AI trip planner">PathZen AI</button>
+          <button type="button" class="chip" data-q="What is GigaCorpAgent?">GigaCorpAgent</button>
         </div>
         <div id="demoOutput" class="demo-output">
           <div class="retrieved-label">Retrieved chunks</div>
@@ -1162,6 +1218,48 @@
       <h2 class="section-title">Systems I built <span class="highlight">end-to-end</span>.</h2>
       <div class="proj-grid" id="projGrid">
 
+        <div class="proj-card" data-skills="python fastapi langgraph groq tavily postgresql docker">
+          <div class="top">
+            <span class="name">PathZen AI</span>
+            <span class="badge">Agentic</span>
+          </div>
+          <div class="desc">A multi-agent AI trip planner orchestrated with LangGraph and Groq LLM for intelligent, end-to-end travel planning.</div>
+          <div class="more">Integrates external APIs for flight search and hotel recommendations via Tavily Search, with persistent chat history stored in PostgreSQL. Served through FastAPI and containerised with Docker.</div>
+          <div class="tags">
+            <span class="tag" data-skill="python">Python</span>
+            <span class="tag" data-skill="fastapi">FastAPI</span>
+            <span class="tag" data-skill="langgraph">LangGraph</span>
+            <span class="tag" data-skill="groq">Groq LLM</span>
+            <span class="tag" data-skill="tavily">Tavily API</span>
+            <span class="tag" data-skill="postgresql">PostgreSQL</span>
+            <span class="tag" data-skill="docker">Docker</span>
+          </div>
+          <div class="links">
+            <a class="live" href="https://pathzenai-multiagent-trip-planner.onrender.com" target="_blank" rel="noopener">Live ↗</a>
+            <a href="https://github.com/Shubham07182/PathZenAI-MultiAgent-Trip-Planner" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </div>
+
+        <div class="proj-card" data-skills="python fastapi langchain groq rag ocr">
+          <div class="top">
+            <span class="name">GigaCorpAgent</span>
+            <span class="badge">RAG</span>
+          </div>
+          <div class="desc">A document-processing enquiry agent that answers questions grounded in uploaded documents via retrieval-augmented generation.</div>
+          <div class="more">Parses and indexes documents for semantic search, then routes user enquiries through an LLM-backed agent to return grounded, source-aware answers. Deployed as a live web service.</div>
+          <div class="tags">
+            <span class="tag" data-skill="python">Python</span>
+            <span class="tag" data-skill="fastapi">FastAPI</span>
+            <span class="tag" data-skill="langchain">LangChain</span>
+            <span class="tag" data-skill="groq">Groq LLM</span>
+            <span class="tag" data-skill="rag">RAG</span>
+          </div>
+          <div class="links">
+            <a class="live" href="https://assignment2-gigacorpagent.onrender.com" target="_blank" rel="noopener">Live ↗</a>
+            <a href="https://github.com/Shubham07182/GigaCorpAgent-Document-Processed-Enquiry-Agent" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </div>
+
         <div class="proj-card" data-skills="python faiss groq docker ocr">
           <div class="top">
             <span class="name">TalkTonic</span>
@@ -1232,6 +1330,7 @@
           <div class="cluster-label">GenAI / LLM</div>
           <div class="pill-group">
             <span class="pill" data-skill="langchain">LangChain</span>
+            <span class="pill" data-skill="langgraph">LangGraph</span>
             <span class="pill" data-skill="faiss">FAISS</span>
             <span class="pill" data-skill="groq">Groq API</span>
             <span class="pill" data-skill="embeddings">Embeddings</span>
@@ -1270,6 +1369,7 @@
           <div class="pill-group">
             <span class="pill" data-skill="faiss">FAISS Vector</span>
             <span class="pill" data-skill="mysql">MySQL</span>
+            <span class="pill" data-skill="postgresql">PostgreSQL</span>
             <span class="pill" data-skill="firebase">Firebase</span>
           </div>
         </div>
@@ -1369,6 +1469,25 @@
       </div>
     </section>
 
+    <!-- RESUME -->
+    <section id="resume" class="reveal">
+      <div class="section-label">07 / Resume</div>
+      <h2 class="section-title">The <span class="highlight">one-pager</span> version.</h2>
+      <div class="resume-box">
+        <div class="resume-left">
+          <div class="resume-icon">PDF</div>
+          <div>
+            <div class="resume-name">Shubham — Resume</div>
+            <div class="resume-sub">Updated 2026 · AI/ML &amp; GenAI focus</div>
+          </div>
+        </div>
+        <div class="resume-actions">
+          <a class="btn btn-outline" href="Shubham_Resume.pdf" target="_blank" rel="noopener">View →</a>
+          <a class="btn btn-primary" href="Shubham_Resume.pdf" download>Download ↓</a>
+        </div>
+      </div>
+    </section>
+
     <!-- CONTACT / FOOTER -->
     <footer id="contact" class="reveal">
       <div class="tagline">$ contact --init --recruiter</div>
@@ -1462,6 +1581,7 @@
     (function() {
       const info = {
         langchain: { name: 'LangChain', desc: 'A framework for chaining LLM calls, prompts, and retrieval into structured, composable pipelines.' },
+        langgraph: { name: 'LangGraph', desc: 'A graph-based orchestration layer on top of LangChain for building stateful, multi-agent LLM workflows.' },
         faiss: { name: 'FAISS', desc: "Meta's library for fast similarity search over dense vector embeddings — the retrieval core behind most production RAG systems." },
         groq: { name: 'Groq LLM API', desc: 'An inference API built on custom silicon for low-latency, high-throughput LLM generation.' },
         embeddings: { name: 'Embeddings', desc: 'Dense vector representations of text where semantic similarity becomes geometric distance — the foundation of semantic search.' },
@@ -1479,13 +1599,16 @@
         numpy: { name: 'NumPy', desc: 'Numerical computing library for fast array operations — the low-level backbone under most Python ML code.' },
         matplotlib: { name: 'Matplotlib', desc: 'A Python plotting library used to visualise data distributions and model results.' },
         mysql: { name: 'MySQL', desc: 'A relational database engine for structured, query-driven data storage.' },
+        postgresql: { name: 'PostgreSQL', desc: 'An open-source relational database used here to persist chat history and application state.' },
         firebase: { name: 'Firebase', desc: "Google's backend-as-a-service platform — Realtime Database, authentication, and hosting." },
         docker: { name: 'Docker', desc: 'Containerisation tool for packaging an app with its dependencies so it runs identically anywhere.' },
-        fastapi: { name: 'FastAPI', desc: 'A modern, typed Python web framework built for speed — a common way to expose an ML model as an API.' },
+        fastapi: { name: 'FastAPI', desc: 'A modern, typed Python web framework built for speed — a common way to expose an ML model or agent as an API.' },
         vercel: { name: 'Vercel', desc: 'A deployment platform for frontend and serverless apps with instant global hosting.' },
         render: { name: 'Render', desc: 'A cloud platform for deploying web services, APIs, and background workers.' },
         railway: { name: 'Railway', desc: 'A deployment platform for quickly spinning up backend services and databases.' },
-        git: { name: 'Git', desc: 'Version control used to track changes and collaborate on every project in this portfolio.' }
+        git: { name: 'Git', desc: 'Version control used to track changes and collaborate on every project in this portfolio.' },
+        tavily: { name: 'Tavily Search API', desc: 'A search API built for LLM agents, used here to pull live flight and hotel information into the trip planner.' },
+        rag: { name: 'RAG', desc: 'Retrieval-Augmented Generation — grounding LLM answers in retrieved documents rather than parametric memory alone.' }
       };
 
       const panel = document.getElementById('skillDetail');
@@ -1571,6 +1694,9 @@
         { src: "Project — Pharmora (SHAP/hackathon)", text: "Pharmora explains its predictions with SHAP and was a finalist at the IIT (BHU) Healthcare & HealthTech Hackathon." },
         { src: "Project — Zevolo", text: "Zevolo is a real-time Android chatting application built with Java, XML, and Firebase Realtime Database." },
         { src: "Project — Zevolo (auth)", text: "Zevolo integrates Firebase authentication and database listeners to manage user sessions and message delivery." },
+        { src: "Project — PathZen AI", text: "PathZen AI is a multi-agent AI trip planner built with LangGraph and the Groq LLM API for intelligent, end-to-end trip planning." },
+        { src: "Project — PathZen AI (integrations)", text: "PathZen AI integrates external APIs including Tavily Search for flight search and hotel recommendations, with persistent chat history stored in PostgreSQL and served via FastAPI in Docker." },
+        { src: "Project — GigaCorpAgent", text: "GigaCorpAgent is a document-processed enquiry agent that uses retrieval-augmented generation to answer user questions grounded in uploaded documents, built with FastAPI and LangChain." },
         { src: "Achievement — NEF", text: "Shubham was selected among the Top 50 teams at the NEF Innovation Awards 2025." },
         { src: "Achievement — Hackathon", text: "He was a HealthTech Hackathon finalist at IIT (BHU), Varanasi, for the Pharmora prototype." },
         { src: "Achievement — NPTEL Gold", text: "He earned a Gold Medal in NPTEL Programming in Java, ranking in the top 5 percent, 2025." },
@@ -1579,6 +1705,7 @@
         { src: "Education — B.Tech", text: "Shubham is pursuing a Bachelor of Technology in Computer Science and Information Technology at Dronacharya College of Engineering, Gurugram University, 2023–2027, with an 8.3 GPA." },
         { src: "Education — School", text: "He studied at S.D. Public School, scoring 84% in Grade 10 (2021) and 81% in Grade 12 (2023)." },
         { src: "Certifications", text: "His certifications include NPTEL Programming in Java, CISCO Networking Basics, HP LIFE AI for Beginners, Simplilearn Deep Learning, Kaggle Intro to ML, and Infosys AI Foundation." },
+        { src: "Resume", text: "A downloadable PDF resume is available in the resume section of this page, covering his summary, experience, projects, education, achievements, and certifications." },
         { src: "Summary", text: "Shubham is a final-year CSIT student specialising in Generative AI and RAG systems, seeking an entry-level AI/ML role to build production-grade GenAI solutions." },
         { src: "Contact", text: "Shubham can be reached by email, phone, LinkedIn, or GitHub, all linked in the contact section of this page." }
       ];
@@ -1634,7 +1761,7 @@
       }
 
       function synthesize(raw, chunks) {
-        if (!chunks.length) return "No strong match in Shubham's indexed resume data for that — try asking about his internships, TalkTonic, Pharmora, Zevolo, his GPA, or his hackathon results.";
+        if (!chunks.length) return "No strong match in Shubham's indexed resume data for that — try asking about his internships, TalkTonic, PathZen AI, GigaCorpAgent, Pharmora, Zevolo, his GPA, or his hackathon results.";
         const parts = chunks.slice(0, 2).map(c => c.text.replace(/\.$/, ''));
         const joined = parts.join('. ') + '.';
         return highlight(joined, raw);
